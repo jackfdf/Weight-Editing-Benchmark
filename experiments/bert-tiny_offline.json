@@ -1,0 +1,10 @@
+{
+  "name": "bert-tiny",
+  "params": 4416698,
+  "shape": [
+    1,
+    9,
+    30522
+  ],
+  "offline": true
+}

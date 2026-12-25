@@ -1,0 +1,55 @@
+{
+  "ROME": {
+    "ok": true,
+    "result": "0874014cd9837e4365f3e6f3c71400ef11509e04"
+  },
+  "MEMIT": {
+    "ok": true,
+    "result": "80426fd9316cf9a50c5ba15e0912f2c2c5bfe84b"
+  },
+  "MQuAKE": {
+    "ok": true,
+    "result": "fb43dadc2d8cd19d08ce81c63d957b59deb3f3cd"
+  },
+  "EasyEdit": {
+    "ok": true,
+    "result": "872503ea2ca19e4d73eeb915b76582394d052d50"
+  },
+  "MNIST": {
+    "ok": true,
+    "result": [
+      60000,
+      10000
+    ]
+  },
+  "FashionMNIST": {
+    "ok": true,
+    "result": [
+      60000,
+      10000
+    ]
+  },
+  "CIFAR10": {
+    "ok": true,
+    "result": [
+      50000,
+      10000
+    ]
+  },
+  "CounterFact": {
+    "ok": true,
+    "result": 21919
+  },
+  "bert-tiny": {
+    "ok": true,
+    "result": "6f75de8b60a9f8a2fdf7b69cbd86d9e64bcb3837"
+  },
+  "gpt2": {
+    "ok": true,
+    "result": "607a30d783dfa663caf39e06633721c8d4cfcd7e"
+  },
+  "Qwen3-0.6B": {
+    "ok": true,
+    "result": "c1899de289a04d12100db370d81485cdf75e47ca"
+  }
+}

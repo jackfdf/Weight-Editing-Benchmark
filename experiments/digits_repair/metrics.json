@@ -1,0 +1,18 @@
+{
+  "clean": {
+    "correct": 350,
+    "total": 360,
+    "accuracy": 0.9722222222222222
+  },
+  "broken": {
+    "correct": 282,
+    "total": 360,
+    "accuracy": 0.7833333333333333
+  },
+  "repaired": {
+    "correct": 350,
+    "total": 360,
+    "accuracy": 0.9722222222222222
+  },
+  "identical_weights": true
+}

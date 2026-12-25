@@ -1,0 +1,119 @@
+[
+  {
+    "seed": 42,
+    "swap": [
+      3,
+      8
+    ],
+    "clean": 0.9822999835014343,
+    "broken": 0.7883999943733215,
+    "fixed": 0.9822999835014343,
+    "retention": 1.0,
+    "restoration": 1.0,
+    "all_predictions_restored": true
+  },
+  {
+    "seed": 42,
+    "swap": [
+      6,
+      9
+    ],
+    "clean": 0.9822999835014343,
+    "broken": 0.7889999747276306,
+    "fixed": 0.9822999835014343,
+    "retention": 1.0,
+    "restoration": 1.0,
+    "all_predictions_restored": true
+  },
+  {
+    "seed": 42,
+    "swap": [
+      null,
+      null
+    ],
+    "clean": 0.9822999835014343,
+    "broken": 0.9822999835014343,
+    "fixed": 0.9822999835014343,
+    "retention": 1.0,
+    "restoration": null,
+    "all_predictions_restored": true
+  },
+  {
+    "seed": 43,
+    "swap": [
+      3,
+      8
+    ],
+    "clean": 0.975600004196167,
+    "broken": 0.7827999591827393,
+    "fixed": 0.975600004196167,
+    "retention": 1.0,
+    "restoration": 1.0,
+    "all_predictions_restored": true
+  },
+  {
+    "seed": 43,
+    "swap": [
+      6,
+      9
+    ],
+    "clean": 0.975600004196167,
+    "broken": 0.7856000065803528,
+    "fixed": 0.975600004196167,
+    "retention": 1.0,
+    "restoration": 1.0,
+    "all_predictions_restored": true
+  },
+  {
+    "seed": 43,
+    "swap": [
+      null,
+      null
+    ],
+    "clean": 0.975600004196167,
+    "broken": 0.975600004196167,
+    "fixed": 0.975600004196167,
+    "retention": 1.0,
+    "restoration": null,
+    "all_predictions_restored": true
+  },
+  {
+    "seed": 44,
+    "swap": [
+      3,
+      8
+    ],
+    "clean": 0.9827999472618103,
+    "broken": 0.7876999974250793,
+    "fixed": 0.9827999472618103,
+    "retention": 1.0,
+    "restoration": 1.0,
+    "all_predictions_restored": true
+  },
+  {
+    "seed": 44,
+    "swap": [
+      6,
+      9
+    ],
+    "clean": 0.9827999472618103,
+    "broken": 0.791700005531311,
+    "fixed": 0.9827999472618103,
+    "retention": 0.9999999403953552,
+    "restoration": 1.0,
+    "all_predictions_restored": true
+  },
+  {
+    "seed": 44,
+    "swap": [
+      null,
+      null
+    ],
+    "clean": 0.9827999472618103,
+    "broken": 0.9827999472618103,
+    "fixed": 0.9827999472618103,
+    "retention": 1.0,
+    "restoration": null,
+    "all_predictions_restored": true
+  }
+]

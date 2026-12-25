@@ -1,0 +1,10 @@
+{
+  "name": "Qwen3-0.6B",
+  "params": 596049920,
+  "shape": [
+    1,
+    2,
+    151936
+  ],
+  "offline": true
+}

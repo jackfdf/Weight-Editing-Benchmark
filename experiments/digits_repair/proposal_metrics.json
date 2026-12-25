@@ -1,0 +1,13 @@
+{
+  "level": "L1",
+  "task": "T2",
+  "editor": "handwritten",
+  "target_samples": 72,
+  "clean_target": 0.9444444444444444,
+  "broken_target": 0.0,
+  "repaired_target": 0.9444444444444444,
+  "restoration": 1.0,
+  "non_target_retention": 1.0,
+  "locality": 0.9895833333333334,
+  "passed": true
+}

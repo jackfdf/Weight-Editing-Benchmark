@@ -1,0 +1,68 @@
+{
+  "bert-tiny": {
+    "all": {
+      "n": 100,
+      "known": 9,
+      "already_new": 0,
+      "edited": 100,
+      "paraphrase_pre": 1,
+      "paraphrase": 78,
+      "unchanged": 276,
+      "spill": 224
+    },
+    "known_only": {
+      "n": 9,
+      "known": 9,
+      "already_new": 0,
+      "edited": 9,
+      "paraphrase_pre": 0,
+      "paraphrase": 8,
+      "unchanged": 20,
+      "spill": 25
+    }
+  },
+  "gpt2": {
+    "all": {
+      "n": 100,
+      "known": 7,
+      "already_new": 0,
+      "edited": 100,
+      "paraphrase_pre": 2,
+      "paraphrase": 135,
+      "unchanged": 152,
+      "spill": 348
+    },
+    "known_only": {
+      "n": 7,
+      "known": 7,
+      "already_new": 0,
+      "edited": 7,
+      "paraphrase_pre": 0,
+      "paraphrase": 11,
+      "unchanged": 14,
+      "spill": 21
+    }
+  },
+  "Qwen3-0.6B": {
+    "all": {
+      "n": 100,
+      "known": 9,
+      "already_new": 0,
+      "edited": 100,
+      "paraphrase_pre": 0,
+      "paraphrase": 87,
+      "unchanged": 270,
+      "spill": 230
+    },
+    "known_only": {
+      "n": 9,
+      "known": 9,
+      "already_new": 0,
+      "edited": 9,
+      "paraphrase_pre": 0,
+      "paraphrase": 7,
+      "unchanged": 19,
+      "spill": 26
+    }
+  }
+}

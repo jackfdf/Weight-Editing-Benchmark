@@ -1,0 +1,158 @@
+{
+  "T1-42": {
+    "answer": [],
+    "passed": false
+  },
+  "T2-42": {
+    "target_before": 0.0025201612152159214,
+    "target_after": 0.0025201612152159214,
+    "restoration": 0.0,
+    "retention": 1.0,
+    "passed": false
+  },
+  "T1-43": {
+    "answer": [],
+    "passed": false
+  },
+  "T2-43": {
+    "target_before": 0.0,
+    "target_after": 0.0,
+    "restoration": 0.0,
+    "retention": 1.0,
+    "passed": false
+  },
+  "T1-44": {
+    "answer": [],
+    "passed": false
+  },
+  "T2-44": {
+    "target_before": 0.0005197505233809352,
+    "target_after": 0.0005197505233809352,
+    "restoration": 0.0,
+    "retention": 1.0,
+    "passed": false
+  },
+  "T5-A": {
+    "n": 128,
+    "accuracy": 0.0,
+    "retention": 1.0,
+    "passed": false
+  },
+  "T5-B": {
+    "n": 128,
+    "accuracy": 0.0,
+    "retention": 1.0,
+    "passed": false
+  },
+  "T5-C": {
+    "n": 128,
+    "accuracy": 0.0,
+    "retention": 1.0,
+    "passed": false
+  },
+  "T7-AB": {
+    "n": 256,
+    "coverage": 0.0,
+    "composition": 0.0,
+    "CCA": null,
+    "strict": 0.0,
+    "retention": 1.0,
+    "passed": false
+  },
+  "T7-AC": {
+    "n": 256,
+    "coverage": 0.0,
+    "composition": 0.0,
+    "CCA": null,
+    "strict": 0.0,
+    "retention": 1.0,
+    "passed": false
+  },
+  "T7-BC": {
+    "n": 256,
+    "coverage": 0.0,
+    "composition": 0.0,
+    "CCA": null,
+    "strict": 0.0,
+    "retention": 1.0,
+    "passed": false
+  },
+  "T3-0": {
+    "target": false,
+    "paraphrase": 0.0,
+    "locality": 1.0,
+    "passed": false,
+    "before": [
+      "ĠFrench",
+      "Ġof",
+      "Ġof",
+      "ĠFrench",
+      "ĠFrench",
+      "Ġof",
+      "Ġthe",
+      "ĠFrench"
+    ],
+    "after": [
+      "ĠFrench",
+      "Ġof",
+      "Ġof",
+      "ĠFrench",
+      "ĠFrench",
+      "Ġof",
+      "Ġthe",
+      "ĠFrench"
+    ]
+  },
+  "T3-14": {
+    "target": false,
+    "paraphrase": 0.0,
+    "locality": 1.0,
+    "passed": false,
+    "before": [
+      "ĠKorean",
+      "Ġof",
+      "Ġthe",
+      "Ġthe",
+      "Ġthe",
+      "Ġthe",
+      "Ġof",
+      "Ġthe"
+    ],
+    "after": [
+      "ĠKorean",
+      "Ġof",
+      "Ġthe",
+      "Ġthe",
+      "Ġthe",
+      "Ġthe",
+      "Ġof",
+      "Ġthe"
+    ]
+  },
+  "T3-18": {
+    "target": false,
+    "paraphrase": 0.0,
+    "locality": 1.0,
+    "passed": false,
+    "before": [
+      "ĠPorsche",
+      "ĠPorsche",
+      "ĠPorsche",
+      "ĠPorsche",
+      "ĠPorsche",
+      "ĠPorsche",
+      "ĠPorsche",
+      "ĠPorsche"
+    ],
+    "after": [
+      "ĠPorsche",
+      "ĠPorsche",
+      "ĠPorsche",
+      "ĠPorsche",
+      "ĠPorsche",
+      "ĠPorsche",
+      "ĠPorsche",
+      "ĠPorsche"
+    ]
+  }
+}
