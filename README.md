@@ -1,10 +1,28 @@
-﻿# Weight Editing Benchmark
+# Weight Editing Benchmark
 
-模型权重编辑的本地试验代码与验证结果。当前使用手写参考程序，尚未评测 LLM Agent。完整设计见 [配置文件](configs/proposal.json)，其中五个模型层级和十类任务是研究规划。
+## 综合评测 · 模型版 v0.1
+
+共 **8 大类、40 个系列、400 项任务、1,200 个模型与任务组合**。其中 100 项串成 20 组五阶段任务，追踪同一模型从第一次修改到局部撤销的全过程。先比较手写程序对目标模型的实际修改，尚未评测 LLM Agent。
+
+- [如何运行与接入自己的编辑器](weightbench/README.md)
+- [200 项公开与开发任务索引](results/bench_v1/open_tasks.csv)
+- [评测协议摘要](results/bench_v1/protocol.json)和[两次独立运行的复核记录](results/bench_v1/replay.csv)
+
+安装依赖后可以先离线跑小网络。在根目录执行下列命令，示例题会显示中文修改要求。
+
+~~~bash
+python -m weightbench build
+python -m weightbench cards --task C4-01
+python -m weightbench run --split public --track math structured
+~~~
+
+## 早期预实验
+
+最初的十种任务与五个模型层级见[配置文件](configs/proposal.json)。综合版重组了任务类别，多任务与可行性改为交叉检查。
 
 [多模型扩展实验结果](results/extended_v1/README.md)与[复现说明](pilot/EXTENDED.md)涵盖逐步遗忘、版本撤销、规则组合和图像修复迁移。可从保存的预测重建统计表、Word 报告和离线逐题查看页。
 
-## 复现
+### 复现早期预实验
 
 使用 Python 3.12，在仓库根目录运行。建议先创建独立环境。PyTorch 可根据本机 GPU 安装对应版本。下面的下载命令需要网络，评分和模型测试可离线运行。
 
@@ -24,7 +42,7 @@ python -m pilot.model_probe
 
 只验证手写数字的小模型时，运行前三行即可。后面的命令按顺序生成本地权重、任务和提交文件，重跑会覆盖相应输出。scripts/import_proposal.py 为原始 Word 方案的可选导入工具，需要自备该文件，复现实验直接使用仓库已有配置即可。
 
-## 结果与限制
+### 早期结果与限制
 
 - [MLP 修复](experiments/digits_repair/metrics.json) 使用 sklearn 的 8×8 数字，360 道测试题由 350 道正确降到 282 道，修复后恢复到 350 道。
 - [CNN 迁移](experiments/mnist_transfer/metrics.json) 使用 MNIST，3 个训练种子各测两种输出类别交换及正常模型，共 9 组。手写程序使用 100 张支持图片。

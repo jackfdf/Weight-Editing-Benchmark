@@ -1,0 +1,11 @@
+﻿split,track,runs,byte_identical,records_differ,targets_differ
+public,vision,252,True,0,0
+public,language,72,True,0,0
+public,structured,450,True,0,0
+public,sequence,72,True,0,0
+public,math,18,True,0,0
+dev,vision,378,True,0,0
+dev,language,108,True,0,0
+dev,structured,675,True,0,0
+dev,sequence,108,True,0,0
+dev,math,27,True,0,0
