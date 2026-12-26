@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>91 道题的连续编辑记录</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.65 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#121d24;background:#f4f6f7;margin:0}
+main{max-width:1180px;margin:auto;padding:28px 26px 40px}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-.5px}h2{font-size:19px}
+header p,.hint,small{font-size:13px;color:#465964}header{margin-bottom:18px}label{font-size:13px;display:grid;gap:4px}label span{font-weight:600}
+select,button{font:inherit;border:1px solid #b6c3ca;background:white;color:inherit;border-radius:6px;padding:7px 10px;max-width:100%;min-width:0}
+select:focus-visible,button:focus-visible,canvas:focus-visible{outline:3px solid #316c9e}button{cursor:pointer}button:hover{background:#edf4f6}
+button:disabled{opacity:.5;cursor:default}.filters,.metrics,.columns,.legend,.line{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.filters label{flex:1;min-width:155px}.filters label:nth-child(2){flex:1.65}.filters label:last-child{flex:1.7}
+.metrics{margin:18px 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+section,article,aside,.metric{background:#fff;border:1px solid #dde4e8;border-radius:10px;padding:18px;min-width:0}
+.metric{padding:12px 17px;font-size:13px}.metric strong{display:block;font-size:26px;line-height:1.5;font-variant-numeric:tabular-nums}
+.metric small{margin-left:4px;font-weight:400}.columns{display:grid;grid-template-columns:1.15fr 1fr;align-items:start}
+.legend{font-size:12px;gap:10px;margin:6px 0}.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:4px}
+canvas{width:100%;height:auto;display:block;cursor:crosshair}#chart{margin-top:8px}#chartInfo{min-height:42px;font-size:13px;margin-top:6px}
+#chosen{font-size:18px;font-weight:600;overflow-wrap:anywhere;margin-top:10px}#question{font-family:Georgia,serif;line-height:1.35;font-size:19px;margin:6px 0;overflow-wrap:anywhere}
+.line{gap:8px}.line select{flex:1;width:0}.line button{font-size:13px}aside p{margin-bottom:10px}
+#answer{margin:12px 0;background:#f1f6f6;padding:9px 12px;border-radius:6px}.actions{margin:10px 0;display:flex;flex-wrap:wrap;gap:8px}.actions button{font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}td,th{padding:6px 5px;text-align:left;border-bottom:1px solid #e6ecee}
+td:nth-child(2){word-break:break-word;max-width:130px}th{position:sticky;top:0;background:#fff}td:last-child,th:last-child{text-align:right}.table{max-height:245px;overflow:auto}
+section{margin-top:14px}section p{font-size:14px;margin:6px 0}#read{margin-top:10px}.accent{color:#0d6459;font-weight:600}
+@media(max-width:820px){main{padding:16px}.metrics{grid-template-columns:repeat(2,1fr);gap:8px}.columns{grid-template-columns:1fr}h1{font-size:24px}.metric{padding:9px 12px}article,aside,section{padding:14px}.filters{gap:8px}.filters label{min-width:120px}}
+</style>
+<main>
+<header><h1>连续改了 91 条知识，哪些还记得？</h1>
+<p>本地模型实验　·　从一道题写入的那一刻开始，追踪它在此后每一步的首选词。</p></header>
+<div class="filters">
+ <label><span>目标模型</span><select id="model"></select></label>
+ <label><span>修改方法</span><select id="method"></select></label>
+ <label><span>顺序种子</span><select id="seed"></select></label>
+</div>
+<div class="metrics" id="metrics"></div>
+<div class="columns">
+ <article><h2>每一行是一道题，每一列是一次修改</h2>
+ <div class="legend"><span><i style="background:#e9edf1"></i>尚未写入</span><span><i style="background:#14756d"></i>答对</span><span><i style="background:#e79545"></i>答错</span><span>黑框表示选中的题</span></div>
+ <canvas width="1100" height="1030" id="chart" tabindex="0" aria-label="逐题结果图。点选一行，或用上下方向键切换题目。"></canvas>
+ <div id="chartInfo" aria-live="polite"></div>
+ <p class="hint">横轴从左到右。点击格子检查当时的答案，或用上下键选择题目。每次改完都检查全部原题，尚未写入的题留灰。</p>
+ </article>
+ <aside>
+ <div class="line"><button id="prev" aria-label="上一题">上一题</button><select id="item" aria-label="按写入顺序选题"></select><button id="next" aria-label="下一题">下一题</button></div>
+ <div class="actions"><button id="return">找一题中途错过、最后答对的</button><button id="lost">找一题最后答错的</button></div>
+ <div id="chosen"></div><div id="question" lang="en"></div><div id="answer"></div>
+ <p id="explain"></p>
+ <div class="table"><table><thead><tr><th>编辑步数</th><th>实际首选词</th><th>与目标比较</th></tr></thead><tbody id="events"></tbody></table></div>
+ <div id="detail" style="padding:8px 0;font-size:14px" aria-live="polite"></div>
+ <p id="read" class="hint"></p>
+ <p class="hint">连续多步输出相同的首选词，只列一次。每次都用同一条原文检验。指定答案是有意设置的实验目标，不能用作现实事实。</p>
+ </aside>
+</div>
+<section><h2>如何看这些结果</h2>
+<p id="meaning"></p>
+<p>“始终答对”要求从写入这条请求到第 91 步，每次检查都答对。“错后恢复”要求写入时命中，后来出错，最后又命中。写入时失败、后来才答对的题会计入最终答对，两者并不总能相加得到总数。</p>
+<p>“整组通过”还要求最后两条改写都答对，且五道相邻问题的首选词都和编辑前一样。保持原输出并不保证原答案正确。只有原题逐步复测，改写和相邻题在这里展示最终结果。</p>
+<p>91 条请求来自三个模型原先都能命中旧答案的 CounterFact 子集。BERT 使用掩码填空，另外两个模型使用直接续写。每题的新旧答案都只有一个词元。五种顺序复用了同一批题，不代表五份独立数据。</p>
+</section>
+</main>
+<script>
+const db=__RECORDS__;
+const $=id=>document.getElementById(id),N=db.items.length;
+const names={'bert-tiny':'BERT-Tiny','gpt2':'GPT-2','Qwen3-0.6B':'Qwen3-0.6B',ROME:'ROME 本地适配版',MEMIT:'MEMIT 本地适配版',direct:'末层直接写入',decorrelated:'末层降低常见方向的影响',protected:'末层保护历史原题'};
+const desc={ROME:'在 GPT-2 的第 6 个 Transformer 块里，针对主体最后一个词元做单层修改。',MEMIT:'在 GPT-2 的第 4 至第 6 个 Transformer 块中分配修改量。',direct:'根据原题答题位置的中间表示，直接修改最后一个前馈层。',decorrelated:'先用 1,024 条背景提示估计常见方向，再降低这些方向对编辑的影响。',protected:'每次修改都要求先前原题对应的表示保持不变。原题满分是该约束的预期结果，改写和相邻题更值得关注。'};
+const canvas=$('chart'),ctx=canvas.getContext('2d'),ox=75,oy=56,dx=11,dy=10.45;
+let run,rows,selected=0;
+function options(id,values,current){
+ const e=$(id);e.replaceChildren();for(const v of new Set(values)) e.add(new Option(names[v]||v,v));
+ if(Array.from(e.options).some(o=>o.value===String(current))) e.value=current;
+}
+function setup(level){
+ if(level===0)options('model',db.runs.map(x=>x.model),'gpt2');
+ const g=db.runs.filter(x=>x.model===$('model').value);
+ if(level<=1)options('method',g.map(x=>x.method),$('method').value||'ROME');
+ const subset=g.filter(x=>x.method===$('method').value);
+ if(level<=2)options('seed',subset.map(x=>x.seed),$('seed').value);
+ run=subset.find(x=>x.seed===Number($('seed').value));
+ const old=rows&&rows[selected].idx;
+ rows=run.rows.map(([idx,y,changes,para,side],pos)=>{
+   const start=changes[0][1]===y,hit=changes.at(-1)[1]===y;
+   const miss=changes.find(a=>a[1]!==y),always=!miss;
+   return {idx,y,changes,para,side,pos,hit,start,miss,always,returned:start&&hit&&!always,strict:hit&&para===2&&side===5};
+ });
+ $('item').replaceChildren();rows.forEach(r=>$('item').add(new Option((r.pos+1)+' · '+db.items[r.idx].sub,r.pos)));
+ $('metrics').replaceChildren();
+ for(const [key,label] of [['hit','最终答对'],['always','始终答对'],['returned','错后恢复'],['strict','整组通过']]){
+  const box=document.createElement('div');box.className='metric';box.textContent=label;
+  const strong=document.createElement('strong');strong.textContent=rows.filter(r=>r[key]).length;
+  const small=document.createElement('small');small.textContent='/ '+N;strong.append(small);box.append(strong);$('metrics').append(box);
+ }
+ $('meaning').textContent=desc[run.method];$('return').disabled=!rows.some(r=>r.returned);$('lost').disabled=rows.every(r=>r.hit);
+ let choice=rows.findIndex(r=>old===undefined?db.items[r.idx].id===21213:r.idx===old);
+ if(choice<0)choice=rows.findIndex(r=>r.returned);if(choice<0)choice=rows.findIndex(r=>!r.hit);
+ choose(Math.max(0,choice));
+}
+function draw(){
+ ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.font='24px "Microsoft YaHei",sans-serif';ctx.fillStyle='#344451';ctx.textAlign='center';
+ for(const tick of [1,10,20,30,40,50,60,70,80,91]){
+   ctx.fillText(tick,ox+(tick-.5)*dx,34);ctx.fillText(tick,34,oy+(tick-.5)*dy+8);
+ }
+ for(let i=0;i<N;i++){
+  let event=0;
+  for(let j=0;j<N;j++){
+   const data=rows[i];
+   if(event+1<data.changes.length&&data.changes[event+1][0]<=j+1)event++;
+   ctx.fillStyle=j<i?'#e9edf1':data.changes[event][1]===data.y?'#14756d':'#e79545';
+   ctx.fillRect(ox+j*dx,oy+i*dy,dx-.5,dy-.55);
+  }
+ }
+ ctx.lineWidth=3;ctx.strokeStyle='#151a1e';ctx.strokeRect(ox-2,oy+selected*dy-1,N*dx+3,dy+1);
+}
+function display(z){return db.tokens[run.model][z]||('词元 '+z)}
+function describe(step){
+ const current=db.items[rows[step-1].idx],focus=rows[selected],item=db.items[focus.idx];
+ const variant=run.branches[step],observed=focus.changes.filter(p=>p[0]<=step).at(-1);
+ const text='第 '+step+' 步修改了 '+current.sub+'，指定答案为 '+current.new+'。';
+ const main=observed?'这时再问 '+item.sub+'，模型输出 '+display(observed[1])+'。':'选中的题还未写入。';
+ const compare=variant&&observed&&step>selected+1?'从这一步开始前的同一状态出发，如果把本次目标换为 '+variant[0]+'，被追踪的题会输出 '+display(variant[1][focus.idx])+'。':'';
+ $('detail').textContent=text+main+compare;
+}
+function choose(i){
+ selected=(Number(i)+N)%N;$('item').value=selected;
+ const r=rows[selected],t=db.items[r.idx];$('chosen').textContent='第 '+t.id+' 号题 · '+t.sub;
+ $('question').textContent=t.prompt+(run.model==='bert-tiny'?' [MASK].':' …');
+ $('answer').textContent='原答案 '+t.old+'　→　指定答案 '+t.new;
+ $('explain').textContent='第 '+(selected+1)+' 步写入。'+(r.always?'从写入到结束都答对。':(!r.start?'写入时就没有命中。':'第 '+r.miss[0]+' 步首次答错。')+(r.hit?'最终答对。':'最后仍未命中。'));
+ $('events').replaceChildren();
+ r.changes.forEach(([s,v],j)=>{
+  const end=j+1<r.changes.length?r.changes[j+1][0]-1:N;
+  const tr=document.createElement('tr');for(const str of [end===s?s:s+'–'+end,display(v),v===r.y?'答对':'答错']){
+   const td=document.createElement('td');td.textContent=str;
+   if(tr.children.length===0){
+    const button=document.createElement('button');button.type='button';button.style.padding='1px 6px';button.textContent=str;
+    button.title='查看第 '+s+' 步的修改';button.onclick=()=>describe(s);td.replaceChildren(button);
+   }
+   tr.append(td);
+  }$('events').append(tr);
+ });
+ document.querySelector('.table').scrollTop=0;
+ describe(r.miss?r.miss[0]:r.pos+1);
+ $('read').textContent='第 91 步检查，改写题命中 '+r.para+'/2，相邻题保持原输出 '+r.side+'/5。';
+ $('chartInfo').textContent='第 '+(i+1)+' 行　'+t.sub+'，最后输出 '+display(r.changes.at(-1)[1])+'。';
+ draw();
+}
+function inspect(e,click){
+ const b=canvas.getBoundingClientRect(),i=Math.floor(((e.clientY-b.top)/b.height*canvas.height-oy)/dy);
+ const j=Math.floor(((e.clientX-b.left)/b.width*canvas.width-ox)/dx);
+ if(i<0||i>=N||j<0||j>=N)return;
+ if(click){choose(i);describe(j+1)}
+ const a=rows[i],t=db.items[a.idx],then=a.changes.filter(p=>p[0]<=j+1).at(-1);
+ $('chartInfo').textContent='第 '+(i+1)+' 行 · 第 '+(j+1)+' 步　'+t.sub+'　'+(then?'输出 '+display(then[1])+'，目标 '+t.new+'。':'这道题还未写入。');
+}
+function nextTest(test){for(let j=1;j<=N;j++){const i=(selected+j)%N;if(test(rows[i])){choose(i);return}}}
+$('prev').onclick=()=>choose((selected+N-1)%N);$('next').onclick=()=>choose((selected+1)%N);
+$('return').onclick=()=>nextTest(r=>r.returned);$('lost').onclick=()=>nextTest(r=>!r.hit);
+$('item').onchange=e=>choose(+e.target.value);$('model').onchange=()=>setup(1);$('method').onchange=()=>setup(2);$('seed').onchange=()=>setup(3);
+canvas.onclick=e=>inspect(e,true);canvas.onpointermove=e=>inspect(e,false);
+canvas.onkeydown=e=>{if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();choose((selected+(e.key==='ArrowUp'?-1:1)+N)%N)}};
+setup(0);
+</script>
+</html>

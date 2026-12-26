@@ -1,0 +1,5 @@
+﻿method,order,n,before,after,old,obsolete,clean_latest,sum_hit,latest_undo,identical
+MEMIT,AB,90,90,46,30,0,90,28,90,6
+MEMIT,BA,90,90,45,34,1,90,53,90,12
+ROME,AB,90,90,63,16,0,90,31,90,12
+ROME,BA,90,90,64,22,1,90,49,90,18

@@ -1,0 +1,12 @@
+﻿model,method,n,min_hit,max_hit,min_strict,max_strict,min_always,max_always
+Qwen3-0.6B,decorrelated,5,23,29,0,0,16,25
+Qwen3-0.6B,direct,5,1,6,0,0,1,1
+Qwen3-0.6B,protected,5,91,91,0,0,91,91
+bert-tiny,decorrelated,5,17,20,0,0,10,14
+bert-tiny,direct,5,2,5,0,0,1,1
+bert-tiny,protected,5,91,91,0,0,91,91
+gpt2,MEMIT,5,79,85,7,11,73,83
+gpt2,ROME,5,84,86,4,8,83,84
+gpt2,decorrelated,5,39,43,0,0,33,37
+gpt2,direct,5,7,12,0,0,2,3
+gpt2,protected,5,91,91,0,0,91,91

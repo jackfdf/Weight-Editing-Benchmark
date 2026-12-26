@@ -1,0 +1,3 @@
+﻿arm,seeds,C,C_min,D,E,initial,retained,combo_loss,atomic_loss,n,joint,discrete,five
+joined,15,1.0,1.0,0.9999305566151937,0.9997916698455811,28764,28759,1,4,28800,28799,28796,14459
+split,15,1.0,1.0,1.0,1.0,28764,14886,13876,2,28800,14890,28798,7

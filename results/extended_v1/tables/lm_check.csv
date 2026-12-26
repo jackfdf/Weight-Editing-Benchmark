@@ -1,0 +1,10 @@
+﻿model,method,seed,n,mismatch,positions
+bert-tiny,direct,11,1110,0,[]
+bert-tiny,decorrelated,11,1110,0,[]
+bert-tiny,protected,11,1110,0,[]
+gpt2,direct,11,1110,0,[]
+gpt2,decorrelated,11,1110,0,[]
+gpt2,protected,11,1110,0,[]
+Qwen3-0.6B,direct,11,1110,0,[]
+Qwen3-0.6B,decorrelated,11,1110,0,[]
+Qwen3-0.6B,protected,11,1110,0,[]
