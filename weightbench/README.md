@@ -70,6 +70,27 @@ python -m weightbench run --split public dev --replay
 python -m weightbench compare
 ~~~
 
+## 查看题卡与补充实验
+
+仓库内的 [题库浏览页](../results/bench_v1/explorer.html) 可以直接下载后在浏览器打开。它列出 200 项公开和开发题的任务内容与结果，不带原始数据集的写入文本。先前生成了本地题卡并跑完两个分区后，以下第一行会生成本机版的 `综合题库与结果.html`，增加具体写入请求。第二行从仓库中的固定版中文报告生成可编辑的 Word 文件，报告中的数字对应本次已发布的结果。
+
+~~~bash
+python -m weightbench.explorer
+python scripts/benchmark_report.py
+~~~
+
+完成留出评测后，下列命令分别复核迁移条件和选方法的结果、运行独立补丁合并与撤销实验、补做相同训练量的字符实验。补充实验使用单独的结果表。它们不增加主评测任务数。
+
+~~~bash
+python -m weightbench.analysis
+python -m weightbench.patch_study
+python -m weightbench.rehearsal
+~~~
+
+补丁实验需要主评测之外至少 60 个原答案共同命中的对象，每个对象分配两个未复用的邻近问题。两边分别独立写入，合并时比较直接相加和共同校正。撤回时比较减去原补丁、只重放右侧补丁和同时约束两个输出。共同校正可以使用两条请求的原始特征，不能与只能读取一份独立补丁的情况直接等同。
+
+字符练习对照复用同一组起始权重、相同的第一批练习、优化器及步数。第二批改为从新规则原有示例中重新抽样，和主评测的旧规则复习组使用相同的训练序列总数。数据分布、示例重复情况和实际耗时仍会不同。两个补充实验在看过主结果后设计，均只作探索性分析。
+
 ## 怎样接入自己的程序
 
 从 [示例编辑器](example.py) 复制一份作为项目根目录下的 `my_editor.py`。入口函数为 `respond(kind, **request)`。也可以直接跑仓库的例子。

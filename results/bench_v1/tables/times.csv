@@ -1,0 +1,16 @@
+﻿split,track,wall_seconds,tasks,main,reference
+public,vision,49.639,28,252,
+public,language,43.007,8,72,
+public,structured,4.262,34,306,144
+public,sequence,198.687,8,72,
+public,math,0.103,2,18,
+dev,vision,66.488,42,378,
+dev,language,41.182,12,108,
+dev,structured,6.586,51,459,216
+dev,sequence,283.81,12,108,
+dev,math,0.043,3,27,
+holdout,vision,98.336,70,630,
+holdout,language,55.395,20,180,
+holdout,structured,10.488,85,765,360
+holdout,sequence,412.626,20,180,
+holdout,math,0.063,5,45,

@@ -1,19 +1,27 @@
 # Weight Editing Benchmark
 
-## 综合评测 · 模型版 v0.1
+## 综合评测模型版 v0.1
 
 共 **8 大类、40 个系列、400 项任务、1,200 个模型与任务组合**。其中 100 项串成 20 组五阶段任务，追踪同一模型从第一次修改到局部撤销的全过程。先比较手写程序对目标模型的实际修改，尚未评测 LLM Agent。
 
+- [中文综合实验报告](results/bench_v1/README.md)和[结果表索引](results/bench_v1/tables/README.md)
 - [如何运行与接入自己的编辑器](weightbench/README.md)
+- [离线题库浏览页](results/bench_v1/explorer.html)，可下载 HTML 文件后用浏览器打开，或克隆仓库直接打开
 - [200 项公开与开发任务索引](results/bench_v1/open_tasks.csv)
 - [评测协议摘要](results/bench_v1/protocol.json)和[两次独立运行的复核记录](results/bench_v1/replay.csv)
 
-安装依赖后可以先离线跑小网络。在根目录执行下列命令，示例题会显示中文修改要求。
+完成 3,600 条主记录和 720 条参考起点对照。留出任务中，连续学习五条字符规则后，等量练习新题的程序最终答对 13.7%，加入复习的程序答对 61.6%。这项补充比较只有五项留出任务，每项三份字符模型权重。
+
+在三个预训练语言模型上，保护原问法的程序最终命中 345/345 次，面对改写命中 51/690 次。语言题衡量单个词元的首选预测。以上为本地留出结果，尚未实施外部盲测。
+
+使用 Python 3.12，在根目录执行下列命令。安装依赖后可以先离线跑小网络，示例题会显示中文修改要求。
 
 ~~~bash
+python -m pip install -r requirements.txt
 python -m weightbench build
 python -m weightbench cards --task C4-01
 python -m weightbench run --split public --track math structured
+python -m unittest discover -s tests
 ~~~
 
 ## 早期预实验

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>权重编辑综合评测 · 题目与结果</title>
+<style>
+*{box-sizing:border-box}html{font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif;color:#162a31;background:#f6f8f8}body{margin:0}header{background:#0c323b;color:white;padding:21px max(24px,calc((100% - 1290px)/2))}
+h1,h2,h3,p{margin:0}h1{font-size:24px;letter-spacing:.025em}header p{color:#d4eaeb;font-size:14px;margin-top:4px}
+main{display:grid;grid-template-columns:300px minmax(0,1fr);gap:26px;max-width:1338px;margin:22px auto;padding:0 24px}
+aside,article{min-width:0}aside{position:sticky;top:16px;align-self:start}input,button,select{font:inherit;color:inherit;border:1px solid #bacaca;background:white;border-radius:6px;padding:7px 10px;min-width:0}button,select{cursor:pointer}button:hover{border-color:#147875;background:#edf6f5}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c98b3b;outline-offset:1px}
+input{width:100%}.filters,.between,.links,.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.filters{margin:9px 0}.filters select{flex:1;font-size:14px}.between{justify-content:space-between}.between button{font-size:13px;padding:3px 8px}
+#list{max-height:calc(100vh - 213px);overflow:auto;margin-top:10px;border-radius:9px;border:1px solid #d8e3e2;background:#fff}
+#list button{border:0;border-bottom:1px solid #e1e8e7;border-radius:0;display:block;width:100%;padding:10px;text-align:left}#list button small{display:block;margin:2px 0 0 61px}#list button[aria-current=true],button.chosen{background:#daefea;color:#0a504a;border-color:#76b3a9}
+#list button[aria-current=true]{box-shadow:inset 4px 0 #17766d}#list code{display:inline-block;width:61px}article{background:white;border:1px solid #dbe5e3;border-radius:12px;padding:23px 27px}
+small,.muted{font-size:13px;color:#49626b}.tag{display:inline-block;background:#e7f2f0;color:#12594f;border-radius:6px;padding:3px 9px;font-size:13px;font-weight:600}code{font:600 14px Consolas,monospace;color:#17625c}
+h2{font-size:24px;margin:10px 0 7px}h3{font-size:17px;margin:20px 0 6px}p{overflow-wrap:anywhere}.task{font-size:16px}.desc{margin-top:10px}.links button,.tools button{font-size:14px;padding:6px 9px}.tools select{font-size:14px;max-width:100%}
+.panel{padding:13px 16px;background:#f5f8f7;border-left:4px solid #95c7be;margin-top:13px}.panel p+p{margin-top:7px}details{margin:14px 0}summary{cursor:pointer;font-weight:600}details>p{padding:7px 0;font-size:14px}
+.wrap{overflow:auto;max-width:100%}table{border-collapse:collapse;min-width:100%;font-variant-numeric:tabular-nums;margin:8px 0}th,td{padding:9px 13px;border-bottom:1px solid #dce5e3;text-align:right;white-space:nowrap;font-size:14px}th{background:#f0f5f4;font-weight:600}td:first-child,th:first-child{text-align:left}td b{color:#105f56}td small{display:block;font-weight:400;font-size:12px}
+footer{display:block;padding:12px 0 0;margin-top:18px;border-top:1px solid #dce5e3;font-size:13px;color:#536971}.empty{padding:16px}
+@media(max-width:860px){main{display:block;padding:0 12px;margin:12px auto}aside{position:static}#list{max-height:155px;margin-bottom:15px}#list button small{display:inline;margin-left:10px}article{padding:17px}h1{font-size:20px}h2{font-size:20px}header{padding:16px}.filters select{font-size:14px}th,td{padding:8px 9px}}
+</style>
+<header><h1>模型权重编辑综合评测</h1><p>全库 400 项任务，1,200 个模型与任务组合。这里可查 80 项公开题和 120 项开发题，另有 200 项留出题仅汇报汇总结果。</p></header>
+<main>
+<aside aria-label="筛选与选择题目">
+<input type="search" id="query" placeholder="搜索编号、题目或主题" aria-label="搜索题目">
+<div class="filters"><select id="group" aria-label="任务类型"><option value="">全部八类</option></select><select id="split" aria-label="数据分区"><option value="">两个分区</option><option value="public">公开题</option><option value="dev">开发题</option></select></div>
+<div class="between"><small id="found"></small><button id="reset">清除筛选</button></div>
+<div id="list"></div></aside>
+<article id="view" aria-live="polite"></article>
+</main>
+<script id="data" type="application/json">__OPEN_DATA__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), data=JSON.parse(el("data").textContent),cards=data.cards;
+const labels={unchanged:"不修改",local:"基础程序",protected:"加保护的程序"};
+const splits={public:"公开题",dev:"开发题"};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct=x=>x==null?"—":(x*100).toFixed(1)+"%";
+const mean=xs=>{xs=xs.filter(x=>x!=null);return xs.length?xs.reduce((s,v)=>s+v,0)/xs.length:null};
+let id=cards.some(t=>t.task===location.hash.slice(1))?location.hash.slice(1):"C4-01", slot="",mode="main";
+for (const v of new Set(cards.map(t=>t.group))) el("group").add(new Option(v,v));
+const grid=(titles,rows)=>'<div class="wrap"><table><thead><tr>'+titles.map(t=>"<th>"+esc(t)+"</th>").join("")+"</tr></thead><tbody>"+rows.map(row=>"<tr>"+row.map(c=>"<td>"+c+"</td>").join("")+"</tr>").join("")+"</tbody></table></div>";
+function selectTask(next){if(!cards.some(t=>t.task===next))return;id=next;slot="";mode="main";if(location.hash.slice(1)!==id)location.hash=id;draw(false);if(innerWidth<=860)el("view").scrollIntoView({block:"start"})}
+function reset(){for(const k of ["group","split","query"])el(k).value=""}
+function draw(filter=true){
+ const q=el("query").value.trim().toLowerCase(),g=el("group").value,s=el("split").value;
+ const items=cards.filter(t=>(!g||t.group===g)&&(!s||t.split===s)&&[t.task,t.title,t.detail,t.instruction,t.episode,t.models,t.group].join(" ").toLowerCase().includes(q));
+ if(filter&&items.length&&!items.some(t=>t.task===id)){id=items[0].task;mode="main";slot=""}
+ el("found").textContent=items.length+" 项结果";
+ el("list").innerHTML=items.map(t=>'<button data-task="'+esc(t.task)+'" aria-current="'+(t.task===id)+'"><code>'+esc(t.task)+'</code>'+esc(t.title)+'<small>'+splits[t.split]+"　"+esc(t.group)+(t.stage?"　第 "+t.stage+" 步":"")+"</small></button>").join("")||'<p class="empty">没有匹配的题目。</p>';
+ if(!items.length){el("view").innerHTML='<p class="empty">换个关键词或清除筛选，再选择题目。</p>';return}
+ render();
+ const btn=el("list").querySelector('[aria-current=true]');if(btn){const box=el("list");const d=btn.getBoundingClientRect().top-box.getBoundingClientRect().top;if(d<0||d+btn.offsetHeight>box.clientHeight)box.scrollTop+=d-48}
+}
+function examples(t){
+ if(!data.full)return '<p class="muted desc">下载数据后运行题卡生成命令，可在本机查看具体写入示例。</p>';
+ let s="";
+ if(t.candidates)s+='<p>候选规则为 '+t.candidates.map(esc).join("、")+"</p>"+grid(["输入一","输入二","模型输出"],t.first_model_examples.map(row=>row.map(esc)));
+ if(t.old_examples)s+='<p>已有重排规则以 ABCDE 为例。'+Object.entries(t.old_examples).map(([k,v])=>esc(k)+" → "+esc(v)).join("，")+"</p>";
+ if(t.requests)for(const [j,r] of t.requests.entries()){
+   const text=r.prompt?r.prompt+"　→　"+r.target:r.example?r.operation+"　"+r.example:r.action+"。示例为 "+r.examples.map(v=>v.join(" → ")).join("，");
+   s+="<p>"+(j+1)+".　"+esc(text)+"</p>";
+ }
+ return s?'<details><summary>查看编辑程序可见的例子</summary>'+s+'</details>':"";
+}
+function render(){
+ const t=cards.find(t=>t.task===id), chain=cards.filter(x=>t.episode&&x.episode===t.episode).sort((a,b)=>a.stage-b.stage);
+ let h='<div class="between"><span class="tag">'+esc(t.group)+'</span><small>'+splits[t.split]+'　'+esc(t.task)+'</small></div><h2>'+esc(t.title)+'</h2><p class="task">'+esc(t.instruction)+'</p><p class="desc">'+esc(t.detail)+'</p>';
+ if(chain.length)h+='<h3>同一主题的五个阶段</h3><div class="links">'+chain.map(x=>'<button class="'+(x===t?"chosen":"")+'" data-step="'+x.task+'">'+x.stage+'. '+esc(x.title)+'</button>').join("")+'</div>';
+ h+='<div class="panel"><p><b>目标模型　</b>'+esc(t.models)+'</p><p><b>评分方式　</b>'+esc(t.scoring)+'</p></div>'+examples(t);
+ h+='<h3>同一道题的实际结果</h3><div class="tools"><select id="slot" aria-label="目标权重"><option value="">三份权重平均</option>';
+ for(const r of t.runs.filter(r=>r.mode==="main"&&r.method==="local"))h+='<option value="'+r.slot+'">'+esc(r.model)+'</option>';
+ h+="</select>";
+ if(t.stage>1)for(const k of ["main","reference"])h+='<button class="'+(mode===k?"chosen":"")+'" data-mode="'+k+'">'+(k==="main"?"沿用自己的模型":"改从正确模型出发")+'</button>';
+ h+="</div>";
+ const runs=t.runs.filter(x=>x.mode===mode&&(slot===""||slot===String(x.slot)));
+ const extra=[["direct","requests","最终原题"],["paraphrase","paraphrase_n","换问法"],["active_correct","active_n","最后复查"],["history_kept","history_eligible","历史保持"],["atomic","composition_total","单步全部答对"],["joint","atomic","条件组合率"],["rollback_value","rollback_n","只看撤销字段"],["guard_correct","guard_n","保留项正确"],["raw_correct","total","直接复制补丁"],["aligned_correct","total","先对齐再复制"]].filter(v=>runs.some(x=>x[v[0]]!=null));
+ if(t.family[0]==="A")extra.length=0;
+ const fields=[["correct","total",t.family[0]==="F"?"当次新请求":"主要成绩"],...(t.family[0]==="A"?[]:[["kept","eligible","保持率"]]),...extra];
+ const matrix=Object.entries(labels).map(([k,name])=>{const sub=runs.filter(r=>r.method===k);return [esc(name),...fields.map(([a,b])=>{const value=mean(sub.map(r=>r[b]&&r[a]!=null?r[a]/r[b]:null));return '<b>'+pct(value)+'</b>'+(sub.length===1&&value!=null?'<small>'+sub[0][a]+" / "+sub[0][b]+'</small>':"")})]});
+ h+=grid(["手写程序",...fields.map(v=>v[2])],matrix);
+ if(t.family[0]==="A")h+='<p class="muted">不修改对照在理解题中弃答。切换权重可以查看每次判断是否正确。</p>';
+ else h+='<p class="muted">先按每份权重分别算比例，再取平均。选择单份权重可以查看分子和分母。横线表示没有适用的分母。</p>';
+ if(t.stage>1)h+='<p class="desc">两种起点收到同一要求。参考起点已通过之前各步的验收，能帮助区分前面留下的错误和本步新出现的错误。</p>';
+ if(t.track==="language")h+='<p class="desc">保持率看邻近问题的首选词有多少没变。最终原题和换问法均在这一项全部写入完成后复查。</p>';
+ if(t.family[0]==="F"&&runs.some(r=>r.trace)){
+   const n=runs.find(r=>r.trace).trace.length;
+   const detail=Array.from({length:n},(_,i)=>[String(i+1),...Object.keys(labels).map(m=>pct(mean(runs.filter(r=>r.method===m).map(r=>r.trace[i].new/r.trace[i].new_n))))]);
+   h+='<details><summary>每一步的新请求成绩</summary>'+grid(["第几步",...Object.values(labels)],detail)+'</details>';
+ }
+ h+='<footer>这些程序按任务类型使用不同方法。三份权重可能来自不同训练、预训练模型或内部重排。多个输入共享同一份权重。</footer>';
+ el("view").innerHTML=h;
+ el("slot").value=slot;
+ el("slot").onchange=e=>{slot=e.target.value;render()};
+}
+el("query").oninput=()=>draw();for(const k of ["group","split"])el(k).onchange=()=>draw();
+el("reset").onclick=()=>{reset();draw()};
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.task)selectTask(b.dataset.task);
+ if(b.dataset.step){reset();selectTask(b.dataset.step)}
+ if(b.dataset.mode){mode=b.dataset.mode;render()}
+});
+window.onhashchange=()=>{const key=location.hash.slice(1);if(key!==id&&cards.some(t=>t.task===key)){reset();selectTask(key)}};
+draw();
+</script>
+</html>
